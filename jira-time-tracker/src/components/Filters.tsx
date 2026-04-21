@@ -9,7 +9,6 @@ type FiltersProps = {
 };
 
 export default function Filters({ isLoading, onSearch }: FiltersProps) {
-  const [users, setUsers] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
 
@@ -18,16 +17,10 @@ export default function Filters({ isLoading, onSearch }: FiltersProps) {
       style={{
         display: "grid",
         gap: "12px",
-        gridTemplateColumns: "minmax(220px, 2fr) repeat(2, minmax(160px, 1fr)) auto",
+        gridTemplateColumns: "repeat(2, minmax(160px, 1fr)) auto",
         alignItems: "end",
       }}
     >
-      <TextField
-        label="Users (comma separated)"
-        placeholder="Leave blank for all users"
-        value={users}
-        onChange={(e) => setUsers(e.target.value)}
-      />
       <TextField
         label="From"
         type="date"
@@ -45,7 +38,7 @@ export default function Filters({ isLoading, onSearch }: FiltersProps) {
       <Button
         variant="contained"
         disabled={isLoading || !from || !to}
-        onClick={() => onSearch({ users, from, to })}
+        onClick={() => onSearch({ users: "", from, to })}
       >
         {isLoading ? "Loading..." : "Fetch Report"}
       </Button>

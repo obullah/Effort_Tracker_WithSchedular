@@ -9,6 +9,8 @@ coverage/
 
 backend/node_modules/
 backend/.env
+backend/data/*.json
+!backend/data/.gitkeep
 
 jira-time-tracker/node_modules/
 jira-time-tracker/dist/
